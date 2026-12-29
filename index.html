@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#496b55">
+  <title>Mealwise — Eat well, feel well</title>
+  <meta name="description" content="A simple, thoughtful space to track meals and daily nutrition.">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Mealwise home">
+      <img src="assets/logo.svg" alt="" width="42" height="42">
+      <span>MEALWISE</span>
+    </a>
+    <button class="date-pill" id="todayLabel" type="button" aria-label="Today's date"></button>
+  </header>
+
+  <main class="shell">
+    <section class="welcome">
+      <div>
+        <p class="eyebrow">YOUR DAILY NUTRITION</p>
+        <h1>A little better,<br><em>one meal at a time.</em></h1>
+        <p class="muted">A calm place to understand what you're eating.</p>
+      </div>
+      <div class="leaf-mark" aria-hidden="true">✳</div>
+    </section>
+
+    <section class="summary-grid" aria-label="Daily nutrition summary">
+      <article class="card calories-card">
+        <div class="card-heading"><span>Calories</span><span class="tiny-icon">✦</span></div>
+        <div class="big-number"><span id="caloriesValue">0</span><small>kcal</small></div>
+        <div class="progress-track"><div class="progress-fill" id="calorieBar"></div></div>
+        <p class="small muted"><span id="calorieRemaining">2,000</span> kcal remaining · Goal 2,000</p>
+      </article>
+      <article class="card macro-card">
+        <div class="card-heading"><span>Macros</span><span class="tiny-icon">◌</span></div>
+        <div class="macro-row"><span>Protein</span><b><span id="proteinValue">0</span><small> / 120g</small></b></div>
+        <div class="progress-track"><div class="progress-fill protein-fill" id="proteinBar"></div></div>
+        <div class="macro-row"><span>Carbs</span><b><span id="carbsValue">0</span><small> / 250g</small></b></div>
+        <div class="progress-track"><div class="progress-fill carbs-fill" id="carbsBar"></div></div>
+        <div class="macro-row"><span>Fat</span><b><span id="fatValue">0</span><small> / 65g</small></b></div>
+        <div class="progress-track"><div class="progress-fill fat-fill" id="fatBar"></div></div>
+      </article>
+    </section>
+
+    <section class="section-head">
+      <div><p class="eyebrow">FOOD JOURNAL</p><h2>Today's meals</h2></div>
+      <span class="meal-count" id="mealCount">0 meals</span>
+    </section>
+
+    <section class="meal-list card" id="mealList">
+      <div class="empty-state">
+        <div class="empty-icon">＋</div>
+        <h3>Your day starts here</h3>
+        <p>Add your first meal to see your nutrition summary.</p>
+      </div>
+    </section>
+
+    <section class="add-section card">
+      <div class="section-head compact">
+        <div><p class="eyebrow">ADD TO YOUR JOURNAL</p><h2>Log a meal</h2></div>
+      </div>
+      <form id="mealForm">
+        <label for="foodSearch">Search food or describe your meal</label>
+        <input id="foodSearch" type="search" placeholder="e.g. 2 idlis with sambar" maxlength="120" autocomplete="off" required>
+        <div class="suggestions" id="suggestions" aria-live="polite"></div>
+        <div class="form-row">
+          <div>
+            <label for="mealType">Meal</label>
+            <select id="mealType">
+              <option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option>
+            </select>
+          </div>
+          <div>
+            <label for="servings">Servings</label>
+            <input id="servings" type="number" min="0.25" max="20" step="0.25" value="1">
+          </div>
+        </div>
+        <button class="primary-button" type="submit"><span>＋</span> Add meal</button>
+        <p class="disclaimer">Nutrition values are approximate starter estimates. They are not medical advice.</p>
+      </form>
+    </section>
+
+    <section class="note-card">
+      <span class="note-icon">✿</span>
+      <div><b>Progress, not perfection.</b><p>Every meal is information. Build habits that work for you.</p></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <a class="active" href="#top"><span>⌂</span>Home</a>
+    <a href="#mealList"><span>▤</span>Diary</a>
+    <a href="#foodSearch"><span>✧</span>Analyse</a>
+    <a href="#summary"><span>▥</span>Progress</a>
+    <a href="#summary"><span>◎</span>Goals</a>
+  </nav>
+  <script src="script.js"></script>
+</body>
+</html>
